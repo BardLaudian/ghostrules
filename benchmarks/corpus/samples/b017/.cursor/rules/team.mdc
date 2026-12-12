@@ -1,0 +1,3 @@
+# Docs
+
+Docs are Markdown under `docs/`. Run `make docs` to build. Keep headings in sentence case.

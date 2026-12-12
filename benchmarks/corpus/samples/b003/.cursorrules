@@ -1,0 +1,12 @@
+# Go service
+
+## Commands
+- Test: `go test ./...`
+- Lint: `go vet ./...`
+
+## Style
+Wrap errors with %w.
+Write descriptive commit messages. Open a pull request for every change.
+
+## Layout
+Source lives in `src/`, tests in `tests/`, docs in `docs/`.

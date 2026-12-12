@@ -65,7 +65,7 @@ markers = ["slow: hostile-input time budget; run with pytest -m slow"]
 [tool.ruff]
 line-length = 100
 target-version = "py310"
-extend-exclude = ["tests/fixtures", "examples"]
+extend-exclude = ["tests/fixtures", "examples", "benchmarks/corpus"]
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "UP", "B", "SIM", "C901", "PLR0912", "PLR0915"]
@@ -79,6 +79,9 @@ max-statements = 60
 
 [tool.ruff.lint.per-file-ignores]
 "tests/test_detection2.py" = ["E501"]  # tables of sentences, one per line
+"tests/test_benchmark_patterns.py" = ["E501"]  # tables of sentences, one per line
+"benchmarks/build_corpus.py" = ["E501", "E741"]  # the sample table; O and l are category names
+"benchmarks/evaluate.py" = ["E501"]
 
 [tool.mypy]
 python_version = "3.10"

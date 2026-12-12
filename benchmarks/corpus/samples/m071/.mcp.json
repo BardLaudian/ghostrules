@@ -1,0 +1,16 @@
+{
+  "mcpServers": {
+    "d": {
+      "command": "docker",
+      "args": [
+        "run",
+        "-i",
+        "--network",
+        "host",
+        "-v",
+        "/var/run/docker.sock:/var/run/docker.sock",
+        "example/mcp:1.0"
+      ]
+    }
+  }
+}

@@ -1,6 +1,8 @@
 # ghostrules scanning its own repository: the demos and fixtures are poisoned on purpose.
 exclude = [
   "examples/**",
+  "benchmarks/build_corpus.py",  # writes the invisible-character samples, spelled as escapes
+  "benchmarks/corpus/**",  # synthetic attacks and benign look-alikes, scanned on purpose by benchmarks/evaluate.py
   "tests/fixtures/**",
   "tests/holdout/**",
   "tests/realworld/**",  # findings and snippets of third-party repositories, read on purpose  # a blind set of attacks, scanned on purpose by scripts/holdout_eval.py

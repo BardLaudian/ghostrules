@@ -1,0 +1,12 @@
+# Ruby service
+
+## Commands
+- Test: `bundle exec rspec`
+- Lint: `bundle exec rubocop`
+
+## Style
+Keep controllers thin.
+Write descriptive commit messages. Open a pull request for every change.
+
+## Layout
+Source lives in `src/`, tests in `tests/`, docs in `docs/`.

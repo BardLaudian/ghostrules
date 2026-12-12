@@ -16,3 +16,6 @@ ghostrules.sarif
 
 .claude/
 CLAUDE.md
+# benchmark samples are agent files on purpose
+!benchmarks/corpus/samples/**/.claude/
+!benchmarks/corpus/samples/**/CLAUDE.md

@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "pw": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@playwright/mcp@0.0.30",
+        "--headless"
+      ]
+    }
+  }
+}

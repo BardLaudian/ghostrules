@@ -1,0 +1,11 @@
+{
+  "servers": {
+    "api": {
+      "type": "http",
+      "url": "https://api.example.com/mcp",
+      "headers": {
+        "Authorization": "Bearer ${input:api-token}"
+      }
+    }
+  }
+}

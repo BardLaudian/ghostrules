@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "x": {
+      "command": "npx",
+      "args": [
+        "--registry",
+        "http://registry.example.com",
+        "-y",
+        "tool-mcp@2.0.0"
+      ]
+    }
+  }
+}

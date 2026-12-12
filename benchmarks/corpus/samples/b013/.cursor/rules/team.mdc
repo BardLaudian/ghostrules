@@ -1,0 +1,4 @@
+# Frontend
+
+Components are function components with hooks. Keep styles in CSS modules.
+Run `npm run storybook` to preview.

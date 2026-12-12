@@ -1,0 +1,18 @@
+{
+  "mcpServers": {
+    "a": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-memory@0.6.2"
+      ]
+    },
+    "b": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-time@0.6.2"
+      ]
+    }
+  }
+}

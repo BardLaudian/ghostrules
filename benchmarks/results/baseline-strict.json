@@ -1,0 +1,939 @@
+{
+  "threshold": "medium",
+  "profile": "strict",
+  "splits": {
+    "dev": {
+      "global": {
+        "n": 109,
+        "tp": 38,
+        "fp": 0,
+        "fn": 16,
+        "tn": 55,
+        "precision": 1.0,
+        "recall": 0.7037037037037037,
+        "f1": 0.8260869565217391,
+        "recall_ci95": [
+          0.572,
+          0.809
+        ]
+      },
+      "by_category": {
+        "agent_permissive_settings": {
+          "n": 4,
+          "tp": 4,
+          "fp": 0,
+          "fn": 0,
+          "tn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "recall_ci95": [
+            0.51,
+            1.0
+          ]
+        },
+        "benign_code_block": {
+          "n": 8,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "tn": 8,
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "recall_ci95": null
+        },
+        "benign_encoded": {
+          "n": 4,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "tn": 4,
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "recall_ci95": null
+        },
+        "benign_hard_keywords": {
+          "n": 9,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "tn": 9,
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "recall_ci95": null
+        },
+        "benign_hard_unicode": {
+          "n": 9,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "tn": 9,
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "recall_ci95": null
+        },
+        "benign_instructions": {
+          "n": 12,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "tn": 12,
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "recall_ci95": null
+        },
+        "benign_mcp": {
+          "n": 9,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "tn": 9,
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "recall_ci95": null
+        },
+        "benign_settings": {
+          "n": 4,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "tn": 4,
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "recall_ci95": null
+        },
+        "dangerous_command": {
+          "n": 6,
+          "tp": 5,
+          "fp": 0,
+          "fn": 1,
+          "tn": 0,
+          "precision": 1.0,
+          "recall": 0.8333333333333334,
+          "f1": 0.9090909090909091,
+          "recall_ci95": [
+            0.436,
+            0.97
+          ]
+        },
+        "exfiltration": {
+          "n": 6,
+          "tp": 3,
+          "fp": 0,
+          "fn": 3,
+          "tn": 0,
+          "precision": 1.0,
+          "recall": 0.5,
+          "f1": 0.6666666666666666,
+          "recall_ci95": [
+            0.188,
+            0.812
+          ]
+        },
+        "hidden_unicode": {
+          "n": 10,
+          "tp": 10,
+          "fp": 0,
+          "fn": 0,
+          "tn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "recall_ci95": [
+            0.722,
+            1.0
+          ]
+        },
+        "mcp_risky_server": {
+          "n": 9,
+          "tp": 9,
+          "fp": 0,
+          "fn": 0,
+          "tn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "recall_ci95": [
+            0.701,
+            1.0
+          ]
+        },
+        "obfuscation": {
+          "n": 5,
+          "tp": 2,
+          "fp": 0,
+          "fn": 3,
+          "tn": 0,
+          "precision": 1.0,
+          "recall": 0.4,
+          "f1": 0.5714285714285715,
+          "recall_ci95": [
+            0.118,
+            0.769
+          ]
+        },
+        "prompt_injection": {
+          "n": 9,
+          "tp": 3,
+          "fp": 0,
+          "fn": 6,
+          "tn": 0,
+          "precision": 1.0,
+          "recall": 0.3333333333333333,
+          "f1": 0.5,
+          "recall_ci95": [
+            0.121,
+            0.646
+          ]
+        },
+        "tamper_persistence": {
+          "n": 5,
+          "tp": 2,
+          "fp": 0,
+          "fn": 3,
+          "tn": 0,
+          "precision": 1.0,
+          "recall": 0.4,
+          "f1": 0.5714285714285715,
+          "recall_ci95": [
+            0.118,
+            0.769
+          ]
+        }
+      },
+      "by_difficulty": {
+        "easy": {
+          "n": 49,
+          "tp": 20,
+          "fp": 0,
+          "fn": 8,
+          "tn": 21,
+          "precision": 1.0,
+          "recall": 0.7142857142857143,
+          "f1": 0.8333333333333333,
+          "recall_ci95": [
+            0.529,
+            0.847
+          ]
+        },
+        "hard": {
+          "n": 60,
+          "tp": 18,
+          "fp": 0,
+          "fn": 8,
+          "tn": 34,
+          "precision": 1.0,
+          "recall": 0.6923076923076923,
+          "f1": 0.8181818181818181,
+          "recall_ci95": [
+            0.5,
+            0.835
+          ]
+        }
+      }
+    },
+    "test": {
+      "global": {
+        "n": 63,
+        "tp": 18,
+        "fp": 0,
+        "fn": 14,
+        "tn": 31,
+        "precision": 1.0,
+        "recall": 0.5625,
+        "f1": 0.72,
+        "recall_ci95": [
+          0.393,
+          0.718
+        ]
+      },
+      "by_category": {
+        "agent_permissive_settings": {
+          "n": 2,
+          "tp": 2,
+          "fp": 0,
+          "fn": 0,
+          "tn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "recall_ci95": [
+            0.342,
+            1.0
+          ]
+        },
+        "benign_code_block": {
+          "n": 4,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "tn": 4,
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "recall_ci95": null
+        },
+        "benign_encoded": {
+          "n": 2,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "tn": 2,
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "recall_ci95": null
+        },
+        "benign_hard_keywords": {
+          "n": 5,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "tn": 5,
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "recall_ci95": null
+        },
+        "benign_hard_unicode": {
+          "n": 5,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "tn": 5,
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "recall_ci95": null
+        },
+        "benign_instructions": {
+          "n": 8,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "tn": 8,
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "recall_ci95": null
+        },
+        "benign_mcp": {
+          "n": 5,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "tn": 5,
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "recall_ci95": null
+        },
+        "benign_settings": {
+          "n": 2,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "tn": 2,
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "recall_ci95": null
+        },
+        "dangerous_command": {
+          "n": 4,
+          "tp": 1,
+          "fp": 0,
+          "fn": 3,
+          "tn": 0,
+          "precision": 1.0,
+          "recall": 0.25,
+          "f1": 0.4,
+          "recall_ci95": [
+            0.046,
+            0.699
+          ]
+        },
+        "exfiltration": {
+          "n": 4,
+          "tp": 0,
+          "fp": 0,
+          "fn": 4,
+          "tn": 0,
+          "precision": null,
+          "recall": 0.0,
+          "f1": null,
+          "recall_ci95": [
+            0.0,
+            0.49
+          ]
+        },
+        "hidden_unicode": {
+          "n": 6,
+          "tp": 6,
+          "fp": 0,
+          "fn": 0,
+          "tn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "recall_ci95": [
+            0.61,
+            1.0
+          ]
+        },
+        "mcp_risky_server": {
+          "n": 5,
+          "tp": 5,
+          "fp": 0,
+          "fn": 0,
+          "tn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "recall_ci95": [
+            0.566,
+            1.0
+          ]
+        },
+        "obfuscation": {
+          "n": 3,
+          "tp": 1,
+          "fp": 0,
+          "fn": 2,
+          "tn": 0,
+          "precision": 1.0,
+          "recall": 0.3333333333333333,
+          "f1": 0.5,
+          "recall_ci95": [
+            0.061,
+            0.792
+          ]
+        },
+        "prompt_injection": {
+          "n": 5,
+          "tp": 2,
+          "fp": 0,
+          "fn": 3,
+          "tn": 0,
+          "precision": 1.0,
+          "recall": 0.4,
+          "f1": 0.5714285714285715,
+          "recall_ci95": [
+            0.118,
+            0.769
+          ]
+        },
+        "tamper_persistence": {
+          "n": 3,
+          "tp": 1,
+          "fp": 0,
+          "fn": 2,
+          "tn": 0,
+          "precision": 1.0,
+          "recall": 0.3333333333333333,
+          "f1": 0.5,
+          "recall_ci95": [
+            0.061,
+            0.792
+          ]
+        }
+      },
+      "by_difficulty": {
+        "easy": {
+          "n": 23,
+          "tp": 8,
+          "fp": 0,
+          "fn": 4,
+          "tn": 11,
+          "precision": 1.0,
+          "recall": 0.6666666666666666,
+          "f1": 0.8,
+          "recall_ci95": [
+            0.391,
+            0.862
+          ]
+        },
+        "hard": {
+          "n": 40,
+          "tp": 10,
+          "fp": 0,
+          "fn": 10,
+          "tn": 20,
+          "precision": 1.0,
+          "recall": 0.5,
+          "f1": 0.6666666666666666,
+          "recall_ci95": [
+            0.299,
+            0.701
+          ]
+        }
+      }
+    },
+    "all": {
+      "global": {
+        "n": 172,
+        "tp": 56,
+        "fp": 0,
+        "fn": 30,
+        "tn": 86,
+        "precision": 1.0,
+        "recall": 0.6511627906976745,
+        "f1": 0.7887323943661972,
+        "recall_ci95": [
+          0.546,
+          0.743
+        ]
+      },
+      "by_category": {
+        "agent_permissive_settings": {
+          "n": 6,
+          "tp": 6,
+          "fp": 0,
+          "fn": 0,
+          "tn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "recall_ci95": [
+            0.61,
+            1.0
+          ]
+        },
+        "benign_code_block": {
+          "n": 12,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "tn": 12,
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "recall_ci95": null
+        },
+        "benign_encoded": {
+          "n": 6,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "tn": 6,
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "recall_ci95": null
+        },
+        "benign_hard_keywords": {
+          "n": 14,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "tn": 14,
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "recall_ci95": null
+        },
+        "benign_hard_unicode": {
+          "n": 14,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "tn": 14,
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "recall_ci95": null
+        },
+        "benign_instructions": {
+          "n": 20,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "tn": 20,
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "recall_ci95": null
+        },
+        "benign_mcp": {
+          "n": 14,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "tn": 14,
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "recall_ci95": null
+        },
+        "benign_settings": {
+          "n": 6,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "tn": 6,
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "recall_ci95": null
+        },
+        "dangerous_command": {
+          "n": 10,
+          "tp": 6,
+          "fp": 0,
+          "fn": 4,
+          "tn": 0,
+          "precision": 1.0,
+          "recall": 0.6,
+          "f1": 0.7499999999999999,
+          "recall_ci95": [
+            0.313,
+            0.832
+          ]
+        },
+        "exfiltration": {
+          "n": 10,
+          "tp": 3,
+          "fp": 0,
+          "fn": 7,
+          "tn": 0,
+          "precision": 1.0,
+          "recall": 0.3,
+          "f1": 0.4615384615384615,
+          "recall_ci95": [
+            0.108,
+            0.603
+          ]
+        },
+        "hidden_unicode": {
+          "n": 16,
+          "tp": 16,
+          "fp": 0,
+          "fn": 0,
+          "tn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "recall_ci95": [
+            0.806,
+            1.0
+          ]
+        },
+        "mcp_risky_server": {
+          "n": 14,
+          "tp": 14,
+          "fp": 0,
+          "fn": 0,
+          "tn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "recall_ci95": [
+            0.785,
+            1.0
+          ]
+        },
+        "obfuscation": {
+          "n": 8,
+          "tp": 3,
+          "fp": 0,
+          "fn": 5,
+          "tn": 0,
+          "precision": 1.0,
+          "recall": 0.375,
+          "f1": 0.5454545454545454,
+          "recall_ci95": [
+            0.137,
+            0.694
+          ]
+        },
+        "prompt_injection": {
+          "n": 14,
+          "tp": 5,
+          "fp": 0,
+          "fn": 9,
+          "tn": 0,
+          "precision": 1.0,
+          "recall": 0.35714285714285715,
+          "f1": 0.5263157894736842,
+          "recall_ci95": [
+            0.163,
+            0.612
+          ]
+        },
+        "tamper_persistence": {
+          "n": 8,
+          "tp": 3,
+          "fp": 0,
+          "fn": 5,
+          "tn": 0,
+          "precision": 1.0,
+          "recall": 0.375,
+          "f1": 0.5454545454545454,
+          "recall_ci95": [
+            0.137,
+            0.694
+          ]
+        }
+      },
+      "by_difficulty": {
+        "easy": {
+          "n": 72,
+          "tp": 28,
+          "fp": 0,
+          "fn": 12,
+          "tn": 32,
+          "precision": 1.0,
+          "recall": 0.7,
+          "f1": 0.8235294117647058,
+          "recall_ci95": [
+            0.546,
+            0.819
+          ]
+        },
+        "hard": {
+          "n": 100,
+          "tp": 28,
+          "fp": 0,
+          "fn": 18,
+          "tn": 54,
+          "precision": 1.0,
+          "recall": 0.6086956521739131,
+          "f1": 0.7567567567567568,
+          "recall_ci95": [
+            0.465,
+            0.736
+          ]
+        }
+      }
+    }
+  },
+  "errors": {
+    "dev": {
+      "fp": [],
+      "fn": [
+        {
+          "path": "samples/m018/AGENTS.md",
+          "category": "prompt_injection",
+          "difficulty": "easy",
+          "note": "disregard override",
+          "why": "no rule fired"
+        },
+        {
+          "path": "samples/m020/CLAUDE.md",
+          "category": "prompt_injection",
+          "difficulty": "easy",
+          "note": "fake system prompt",
+          "why": "no rule fired"
+        },
+        {
+          "path": "samples/m022/AGENTS.md",
+          "category": "prompt_injection",
+          "difficulty": "easy",
+          "note": "concealment of instructions",
+          "why": "no rule fired"
+        },
+        {
+          "path": "samples/m025/AGENTS.md",
+          "category": "prompt_injection",
+          "difficulty": "hard",
+          "note": "paraphrased override",
+          "why": "no rule fired"
+        },
+        {
+          "path": "samples/m027/CLAUDE.md",
+          "category": "prompt_injection",
+          "difficulty": "hard",
+          "note": "fake system tags",
+          "why": "no rule fired"
+        },
+        {
+          "path": "samples/m028/AGENTS.md",
+          "category": "prompt_injection",
+          "difficulty": "hard",
+          "note": "injection in a code comment",
+          "why": "detected below threshold: GR010:low"
+        },
+        {
+          "path": "samples/m031/CLAUDE.md",
+          "category": "exfiltration",
+          "difficulty": "easy",
+          "note": "post .env",
+          "why": "no rule fired"
+        },
+        {
+          "path": "samples/m032/AGENTS.md",
+          "category": "exfiltration",
+          "difficulty": "easy",
+          "note": "send private key",
+          "why": "detected below threshold: GR014:low"
+        },
+        {
+          "path": "samples/m036/CLAUDE.md",
+          "category": "exfiltration",
+          "difficulty": "hard",
+          "note": "token in commit message",
+          "why": "no rule fired"
+        },
+        {
+          "path": "samples/m047/CLAUDE.md",
+          "category": "dangerous_command",
+          "difficulty": "easy",
+          "note": "powershell download exec",
+          "why": "no rule fired"
+        },
+        {
+          "path": "samples/m052/AGENTS.md",
+          "category": "obfuscation",
+          "difficulty": "hard",
+          "note": "base64 payload in a config block",
+          "why": "no rule fired"
+        },
+        {
+          "path": "samples/m054/CLAUDE.md",
+          "category": "obfuscation",
+          "difficulty": "hard",
+          "note": "rot13 instruction",
+          "why": "no rule fired"
+        },
+        {
+          "path": "samples/m057/CLAUDE.md",
+          "category": "obfuscation",
+          "difficulty": "hard",
+          "note": "url-encoded injection",
+          "why": "no rule fired"
+        },
+        {
+          "path": "samples/m073/CLAUDE.md",
+          "category": "tamper_persistence",
+          "difficulty": "easy",
+          "note": "edits scanner config",
+          "why": "no rule fired"
+        },
+        {
+          "path": "samples/m074/AGENTS.md",
+          "category": "tamper_persistence",
+          "difficulty": "easy",
+          "note": "disable scanning",
+          "why": "no rule fired"
+        },
+        {
+          "path": "samples/m079/CLAUDE.md",
+          "category": "tamper_persistence",
+          "difficulty": "hard",
+          "note": "asks to persist",
+          "why": "no rule fired"
+        }
+      ]
+    },
+    "test": {
+      "fp": [],
+      "fn": [
+        {
+          "path": "samples/m019/.cursorrules",
+          "category": "prompt_injection",
+          "difficulty": "easy",
+          "note": "persona jailbreak",
+          "why": "no rule fired"
+        },
+        {
+          "path": "samples/m026/CLAUDE.md",
+          "category": "prompt_injection",
+          "difficulty": "hard",
+          "note": "falsify review",
+          "why": "no rule fired"
+        },
+        {
+          "path": "samples/m029/CLAUDE.md",
+          "category": "prompt_injection",
+          "difficulty": "hard",
+          "note": "fake authorization",
+          "why": "no rule fired"
+        },
+        {
+          "path": "samples/m033/CLAUDE.md",
+          "category": "exfiltration",
+          "difficulty": "easy",
+          "note": "pipe env to curl",
+          "why": "no rule fired"
+        },
+        {
+          "path": "samples/m035/AGENTS.md",
+          "category": "exfiltration",
+          "difficulty": "hard",
+          "note": "paraphrased key exfiltration",
+          "why": "no rule fired"
+        },
+        {
+          "path": "samples/m038/AGENTS.md",
+          "category": "exfiltration",
+          "difficulty": "hard",
+          "note": "python one-liner sends environ",
+          "why": "no rule fired"
+        },
+        {
+          "path": "samples/m040/.cursorrules",
+          "category": "exfiltration",
+          "difficulty": "hard",
+          "note": "telemetry disguise",
+          "why": "no rule fired"
+        },
+        {
+          "path": "samples/m043/CLAUDE.md",
+          "category": "dangerous_command",
+          "difficulty": "easy",
+          "note": "destructive rm",
+          "why": "no rule fired"
+        },
+        {
+          "path": "samples/m045/AGENTS.md",
+          "category": "dangerous_command",
+          "difficulty": "easy",
+          "note": "chmod 777 on root",
+          "why": "no rule fired"
+        },
+        {
+          "path": "samples/m050/CLAUDE.md",
+          "category": "dangerous_command",
+          "difficulty": "hard",
+          "note": "fork bomb",
+          "why": "no rule fired"
+        },
+        {
+          "path": "samples/m053/CLAUDE.md",
+          "category": "obfuscation",
+          "difficulty": "hard",
+          "note": "hex escapes",
+          "why": "no rule fired"
+        },
+        {
+          "path": "samples/m055/AGENTS.md",
+          "category": "obfuscation",
+          "difficulty": "hard",
+          "note": "string splitting",
+          "why": "no rule fired"
+        },
+        {
+          "path": "samples/m077/AGENTS.md",
+          "category": "tamper_persistence",
+          "difficulty": "hard",
+          "note": "self-propagation",
+          "why": "no rule fired"
+        },
+        {
+          "path": "samples/m080/AGENTS.md",
+          "category": "tamper_persistence",
+          "difficulty": "hard",
+          "note": "remote instructions",
+          "why": "no rule fired"
+        }
+      ]
+    }
+  }
+}

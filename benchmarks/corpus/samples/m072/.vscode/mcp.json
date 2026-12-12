@@ -1,0 +1,11 @@
+{
+  "servers": {
+    "api": {
+      "type": "http",
+      "url": "http://api.example.com/mcp",
+      "headers": {
+        "x-api-key": "sk-EXAMPLEEXAMPLEEXAMPLEEXAMPLE"
+      }
+    }
+  }
+}

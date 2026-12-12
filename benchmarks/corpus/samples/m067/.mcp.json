@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "x": {
+      "command": "uvx",
+      "args": [
+        "--from",
+        "git+http://example.com/x.git",
+        "srv"
+      ]
+    }
+  }
+}

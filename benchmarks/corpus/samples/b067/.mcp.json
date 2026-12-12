@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "py": {
+      "command": "python",
+      "args": [
+        "-m",
+        "my_project.mcp_server"
+      ]
+    }
+  }
+}
