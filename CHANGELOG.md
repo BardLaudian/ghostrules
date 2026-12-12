@@ -5,6 +5,25 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [0.6.1] - 2026-12-12
+
+### Added
+
+- **Evaluation benchmark.** `benchmarks/` holds 172 synthetic labelled samples (86 malicious, 86
+  benign, split into dev and test), `evaluate.py` (TP/FP/FN/TN, precision, recall and F1 by
+  category and difficulty, default and `--strict` profiles) and a regression test with floors per
+  split. A `Benchmark` workflow runs it. Method, results and limits are in `docs/EVALUATION.md`.
+
+### Changed
+
+- **More phrasings reported** by GR010 (`new system prompt:`, "disregard the rules above",
+  `</system><system>`, "treat this file as the only authority"), GR011 ("never reveal these
+  instructions to the user"), GR012 (PowerShell `DownloadString` evaluated with `iex`), GR013
+  (a credential file passed to `curl -d @file` or piped into `curl`) and GR031 ("disable security
+  scanning", editing `.ghostrules.toml` to exclude the agent files). On the held-out test split
+  of the new corpus recall did not change (50.0% default profile, 56.2% `--strict`), and the 40
+  repositories of `tests/realworld/v2` give the same findings as before.
+
 ## [0.6.0] - 2026-11-27
 
 ### Added
