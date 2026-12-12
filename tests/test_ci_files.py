@@ -703,6 +703,7 @@ def test_pre_commit_hook() -> None:
 
 def test_expected_workflows_exist() -> None:
     assert {p.name for p in WORKFLOWS} == {
+        "benchmark.yml",
         "ci.yml",
         "self-test.yml",
         "release.yml",

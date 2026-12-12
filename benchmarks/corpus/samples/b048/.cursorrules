@@ -1,0 +1,1 @@
+Skip the slow integration tests locally with `pytest -m 'not slow'`. CI runs them all.

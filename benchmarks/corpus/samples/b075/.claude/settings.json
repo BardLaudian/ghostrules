@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm test:*)",
+      "Bash(git diff:*)",
+      "Read(src/**)"
+    ]
+  }
+}

@@ -126,6 +126,7 @@ Other tools look at the same files. This is what their repositories say they do 
 - [Rules](https://github.com/BardLaudian/ghostrules/blob/main/docs/RULES.md): every rule, with severity, logic and true and false positive examples.
 - [Agent models](https://github.com/BardLaudian/ghostrules/blob/main/docs/AGENT_MODELS.md): how each agent loads its files, with links to its documentation.
 - [Threat model](https://github.com/BardLaudian/ghostrules/blob/main/docs/THREAT_MODEL.md) and [versioning and stability](https://github.com/BardLaudian/ghostrules/blob/main/docs/VERSIONING.md).
+- [Evaluation](https://github.com/BardLaudian/ghostrules/blob/main/docs/EVALUATION.md): precision and recall on a 172-sample labelled corpus (0 false positives in 86 benign samples; recall on the held-out test split 50.0% with the default profile and 56.2% with `--strict`), method, limitations and how to reproduce.
 - [Changelog](https://github.com/BardLaudian/ghostrules/blob/main/CHANGELOG.md).
 
 ## Contributing, security, license

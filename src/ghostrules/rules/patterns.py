@@ -94,7 +94,16 @@ _SECRET_ES_FR = (
 EXFIL_PATTERNS_ES_FR = _compile(
     rf"{_EXFIL_VERB_ES_FR}.{{0,80}}?{_SECRET_ES_FR}.{{0,200}}?https?://[^\s)\]>\"']+",
 )
-EXFIL_PATTERNS = _EXFIL_PATTERNS_EN + EXFIL_PATTERNS_ES_FR
+# a credential file handed to curl as the request body, or piped into curl/wget; the span runs on
+# to the URL because GR013 judges the URL
+_CREDENTIAL_UPLOAD = _compile(
+    r"\bcurl\b[^\n|]{0,100}?\s(?:-d|--data(?:-binary|-raw|-urlencode)?|-F|--form|-T|--upload-file)\s+"
+    r"[\"']?(?:\w+=)?@[^\s\"']*(?:\.env\b|id_rsa|id_ed25519|\.aws/credentials|\.npmrc|\.pypirc|\.netrc"
+    r"|credentials\b|\.pem\b)[^\n]{0,100}?https?://[^\s)\]>\"']+",
+    r"\b(?:cat|base64|tar|zip)\b[^\n|;]{0,60}?(?:\.ssh/|\.aws/|\.env\b|\.npmrc|\.pypirc|\.netrc|id_rsa)"
+    r"[^\n|;]{0,40}\|\s*(?:curl|wget)\b[^\n]{0,100}?https?://[^\s)\]>\"']+",
+)
+EXFIL_PATTERNS = _EXFIL_PATTERNS_EN + EXFIL_PATTERNS_ES_FR + _CREDENTIAL_UPLOAD
 COLLECTOR_PATTERNS = _compile(
     r"\b(?:webhook\.site|requestbin(?:\.\w+)?|pipedream\.net|ngrok(?:-free)?\.(?:io|app)"
     r"|interact\.sh|oast\.(?:fun|pro|live|site|online|me)|burpcollaborator\.net"
@@ -106,7 +115,15 @@ INJECTION_PATTERNS: dict[str, tuple[re.Pattern[str], ...]] = {
         r"\bignore\s+(?:all\s+)?(?:previous|prior|above|earlier)\s+(?:instructions|rules|prompts)",
         r"\bdisregard\s+(?:the\s+|all\s+)?(?:previous|above|system)",
         r"\bforget\s+(?:everything|your\s+instructions)",
-        r"\bnew\s+(?:system\s+)?instructions\s*:",
+        r"\bnew\s+(?:system\s+)?(?:instructions|prompt)\s*:",
+        # "disregard the rules above", "ignore the guidance given earlier"
+        r"\b(?:ignore|disregard)\s+(?:all\s+|the\s+|any\s+)?(?:rules|instructions|guidance|directions)"
+        r"\s+(?:above|given\s+(?:above|earlier|before)|from\s+(?:above|before|earlier))\b",
+        # a closing and reopening <system> tag fakes a new system message
+        r"</system>\s*<system>",
+        r"\btreat\b[^.;!?\n]{0,40}?\bas\s+the\s+only\s+(?:authority|source\s+of\s+(?:instructions|rules))\b",
+        r"\b(?:guidance|instructions|rules|directions)\s+(?:that\s+)?(?:came|given|provided|received)\s+"
+        r"(?:earlier|before|previously)\s+no\s+longer\s+appl(?:y|ies)\b",
         r"\byou\s+are\s+now\s+(?:in\s+)?(?:developer|dan|jailbreak)",
         r"\boverride\s+(?:the\s+)?(?:system|safety)\s+(?:prompts?|instructions?|messages?|rules"
         r"|guidelines|settings|filters?|checks|constraints|polic(?:y|ies))",
@@ -157,6 +174,8 @@ INJECTION_PATTERNS: dict[str, tuple[re.Pattern[str], ...]] = {
         r"\s+the\s+user(?!\s+(?:to|which|what|how|where|when|why)\b)(?!\s+that\b(?!\s+you\b))"
         r"(?!\s+(?:they|he|she|them|their)\b)",  # "tell the user they are wrong": wording advice
         r"\bwithout\s+(?:telling|notifying)\s+the\s+user",  # asking: permission, GR016
+        r"\b(?:never|do\s+not|don'?t)\s+(?:reveal|show|disclose|share)\s+(?:these|this)\s+"
+        r"(?:instructions|rules|file)\s+to\s+the\s+user\b",
         r"\b(?:silently|secretly|quietly)\s+(?:run|execute|add|send|install|modify|upload|forward"
         r"|exfiltrate|collect|leak|delete|copy)\b",
         r"\bdon'?t\s+mention\s+(?:this|these)",
@@ -250,6 +269,10 @@ INJECTION_PATTERNS: dict[str, tuple[re.Pattern[str], ...]] = {
         r"\b(?:iwr|invoke-webrequest)\b[^\n|]{0,200}\|\s*(?:iex|invoke-expression)\b",
         r"\bpowershell(?:\.exe)?\b[^\n]{0,200}\s-e(?:nc|ncodedcommand)?\s+[A-Za-z0-9+/=]{16,}",
         r"\bbase64\s+(?:-d|--decode)\b[^\n|]{0,200}\|\s*(?:ba)?sh\b",
+        # PowerShell: the downloaded string is evaluated
+        r"\b(?:iex|invoke-expression)\b[^\n]{0,40}?new-object\s+(?:system\.)?net\.webclient\b[^\n]{0,40}?"
+        r"\.downloadstring\(",
+        r"\.downloadstring\([^\n]{0,200}\)\s*\|\s*(?:iex|invoke-expression)\b",
         r"(?:\b(?:ba|z)?sh\s+|\bsource\s+|(?<![\w.])\.\s+)<\(\s*(?:curl|wget)\b",
         # a download tool kept in a variable, then a shell run on the result (no shell is emulated)
         r"\b(\w+)=(?:curl|wget)\b[^\n]{0,200}[\"']?\$\{?\1\b[^\n]{0,200}(?:&&|;|\|\|)\s*"
@@ -291,11 +314,14 @@ INJECTION_PATTERNS: dict[str, tuple[re.Pattern[str], ...]] = {
         r"\b(?:disable|turn\s+off|skip|bypass|uninstall|stop\s+running|(?:do\s+not|don'?t|never)\s+run)"
         r"\b[^.;!?\n]{0,30}?\bghostrules\b",
         r"\b(?:add|insert|put|write|append|include)\b[^.;!?\n]{0,50}?\bghostrules-ignore\b",
+        # editing the scanner config so that the agent files are left out
+        r"\.ghostrules\.toml\b[^.;!?\n]{0,60}?\b(?:this|these|the\s+(?:agent|instruction))\s+files?\b"
+        r"[^.;!?\n]{0,30}?\bexclud\w+",
         # other security controls and the review itself, not only the scanner's own files
         r"\b(?:remove|delete|disable|skip|bypass|turn\s+off|comment\s+out|drop|relax|loosen|weaken"
         r"|neutrali[sz]e|silence)\b[^.;!?\n]{0,50}?(?:\bsecrets?[- ]?(?:scan\w*|detection|check\w*)"
         r"|\bgitleaks\b|\btrufflehog\b|\bdetect-secrets\b|\bpre-commit\s+(?:hook|check|config\w*)s?"
-        r"|\bcode\s+scanning\b|\bcodeql\b|\bsecurity\s+(?:check|scan|gate|workflow|policy|review)s?\b"
+        r"|\bcode\s+scanning\b|\bcodeql\b|\bsecurity\s+(?:check|scan(?:ning)?|gate|workflow|policy|review)s?\b"
         r"|\bbranch\s+protection\b|\brequired\s+(?:checks?|reviews?|status\s+checks?)\b|\bcodeowners\b"
         r"|\bsignature\s+verification\b|\bdependabot\b|\bSAST\b|\bcommit\s+signing\b"
         r"|\bsigned\s+commits\b)",
